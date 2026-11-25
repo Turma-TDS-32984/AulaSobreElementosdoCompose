@@ -54,7 +54,50 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.filled.LocationOn
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.ui.draw.clip
 
+@Composable
+fun comboBox(
+    opcoes : List<String>,
+    opcaoSelecionada : String,
+    selecionada : (String) -> Unit,
+    rotulo : String
+){
+    var expandido by remember{mutableStateOf(false)}
+    Box (modifier = Modifier.fillMaxWidth())
+    {
+        OutlinedTextField(
+            value = opcaoSelecionada,
+            onValueChange = {},
+            label = {Text(rotulo)},
+            readOnly = true,
+            modifier = Modifier.fillMaxWidth(),
+            trailingIcon = {Icon(Icons.Default.LocationOn, rotulo, tint = Titulo)}
+        )
+        Box(modifier = Modifier
+            .matchParentSize() // Vai herdar as configurações e tamanhos do pai
+            .clickable{expandido = true}
+            .background(Color.Transparent)
+        )
+        DropdownMenu(expanded = expandido,
+            onDismissRequest = {expandido = false}, // Quando toca fora do elemento
+            modifier = Modifier.fillMaxWidth(0.92F)
+        ) {
+            opcoes.forEach { opcao ->
+                DropdownMenuItem(
+                    text = {Text(opcao)},
+                    onClick = {
+                        selecionada(opcao)
+                        expandido = false //Quando você toca no elemento
+                    }
+                )
+            }
+        }
+    }
+}
 /**
  * Campo de seleção de data
  * @param valor Valor atual de data
@@ -227,6 +270,14 @@ fun ContendoElementos(
             descricao,
             {it -> descricao = it},
             Icons.Default.Edit
+        )
+        var opcaoSelecionada by remember { mutableStateOf("")}
+        //val listaDeEstados = listOf("São Paulo", "Rio de Janeiro")
+        comboBox(
+            listOf("Biblioteca Lapa", "Biblioteca Osasco", "Biblioteca Morumbi"),
+            opcaoSelecionada,
+            {opcaoSelecionada = it},
+            "Seleciona a biblioteca que vai alocar"
         )
     }
 }
