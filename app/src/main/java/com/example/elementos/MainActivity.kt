@@ -20,7 +20,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             ElementosTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting("blablabla", Modifier.padding(innerPadding))
+                    ContendoElementos(innerPadding)
                 }
             }
         }
