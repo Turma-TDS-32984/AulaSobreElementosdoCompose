@@ -50,15 +50,39 @@ import com.example.elementos.ui.theme.Purple40
 import com.example.elementos.ui.theme.Titulo
 //import java.util.Calendar
 import android.icu.util.Calendar
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.scrollable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.RadioButton
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
 
+@Composable
+fun selecaoRadioButton(
+    lista : List<String>, // Parametros - 1 - rotulo 2,3 - Mudança  4 - Especifico do Elemento
+    valorAtual : String,
+    novoValor: (String) -> Unit
+){
+    lista.forEach {item ->
+        RadioButton(
+            selected = valorAtual == item,
+            onClick = { novoValor(item)}
+        )
+        Text(item, modifier = Modifier.padding(end = 16.dp))
+    }
+}
+/**
+ *
+ *
+ */
 @Composable
 fun comboBox(
     opcoes : List<String>,
@@ -189,108 +213,4 @@ fun CampoTexto(
         }
 
     )
-}
-
-@Composable
-fun ContendoElementos(
-    valorDeEspacamentoInicial: PaddingValues
-){
-    val lembrarRolagem = rememberScrollState()
-    Column(modifier = Modifier
-        .padding(
-            valorDeEspacamentoInicial
-            )
-        .padding(horizontal = 16.dp)
-        .fillMaxHeight()
-        .verticalScroll(lembrarRolagem)
-    ) {
-        Titulo("Cadastro de Livro", 32)
-        Espaco(32) // Trabalhando com elementos do Jet Compose
-        Titulo("Cadastro de Livro", 20)
-        var titulo by remember { mutableStateOf("") }
-        CampoTexto(
-            rotulo = "Digite o titulo",
-            titulo,
-             {it -> titulo = it},
-            Icons.Default.Person
-        )
-        var autor by remember { mutableStateOf("") }
-        CampoTexto(
-            rotulo = "Digite o nome do autor",
-            autor,
-            {it -> autor = it},
-            Icons.Default.Plumbing
-        )
-        var lancamento by remember { mutableStateOf("") }
-        campoData(
-            lancamento,
-            {novaData -> lancamento = novaData},
-            "Selecione uma data"
-        )
-        var paginas by remember { mutableStateOf("") }
-        CampoTexto(
-            rotulo = "Digite quantidade de páginas",
-            paginas,
-            {it -> paginas = it},
-            Icons.Default.Newspaper
-        )
-
-        var isbn by remember { mutableStateOf("") }
-        CampoTexto(
-            rotulo = "Digite o ISBN",
-            isbn,
-            {it -> isbn = it},
-            Icons.Default.Info
-        )
-
-        var editora by remember { mutableStateOf("") }
-        CampoTexto(
-            rotulo = "Digite a editora",
-            editora,
-            {it -> editora = it},
-            ImageVector.vectorResource(R.drawable.editora)
-        )
-        var quantidade by remember { mutableStateOf("") }
-        CampoTexto(
-            rotulo = "Digite a quantidade",
-            quantidade,
-            {it -> quantidade = it},
-            Icons.Default.Add
-        )
-        var preco by remember { mutableStateOf("") }
-        CampoTexto(
-            rotulo = "Digite o preco",
-            preco,
-            {it -> preco = it},
-            Icons.Default.Payment
-        )
-        var descricao by remember { mutableStateOf("") }
-        CampoTexto(
-            rotulo = "Digite o descricao",
-            descricao,
-            {it -> descricao = it},
-            Icons.Default.Edit
-        )
-        var opcaoSelecionada by remember { mutableStateOf("")}
-        //val listaDeEstados = listOf("São Paulo", "Rio de Janeiro")
-        comboBox(
-            listOf("Biblioteca Lapa", "Biblioteca Osasco", "Biblioteca Morumbi"),
-            opcaoSelecionada,
-            {opcaoSelecionada = it},
-            "Seleciona a biblioteca que vai alocar"
-        )
-    }
-}
-@Preview
-@Composable
-fun TelaPrevista(){
-    ElementosTheme {
-        Scaffold(
-            modifier = Modifier
-                .fillMaxSize()
-                .statusBarsPadding()
-        ) { it ->
-            ContendoElementos(it)
-        }
-    }
 }
