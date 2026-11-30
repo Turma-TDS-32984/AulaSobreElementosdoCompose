@@ -1,6 +1,8 @@
 package com.example.elementos
 
 import android.app.DatePickerDialog
+import android.graphics.Bitmap
+import android.graphics.ImageDecoder
 import android.widget.DatePicker
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Column
@@ -50,6 +52,15 @@ import com.example.elementos.ui.theme.Purple40
 import com.example.elementos.ui.theme.Titulo
 //import java.util.Calendar
 import android.icu.util.Calendar
+import android.net.Uri
+import android.os.Build
+import android.provider.MediaStore
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContract
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -57,14 +68,77 @@ import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.material.icons.filled.Book
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.photopicker.activity.PickVisualMedia
 
+@Composable
+fun SeletorDeImagens(
+    bitmap : ImageBitmap?,
+    bitmapMudanca: (ImageBitmap) -> Unit
+){
+    val contexto = LocalContext.current // Obtendo quem chama esse elemento
+    var caminhoDaImagem by remember { mutableStateOf<Uri?>(null) } // Criando o caminho da imagem
+    val seletorDeImagemLancador = rememberLauncherForActivityResult( // Chamando o seletor de Imagem
+        ActivityResultContracts.PickVisualMedia() // Abrindo o seletor e colocando o caminho na imagem
+    ) { caminho ->
+        caminhoDaImagem = caminho
+    }
+    LaunchedEffect(caminhoDaImagem) {
+        caminhoDaImagem?.let{ caminho ->
+            try {
+                val novoBitmap = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P){
+                 val caminhoDeImagemPassada = ImageDecoder.createSource(contexto.contentResolver, caminho)
+                    ImageDecoder.decodeBitmap(caminhoDeImagemPassada).asImageBitmap()
+                } else MediaStore.Images.Media.getBitmap(contexto.contentResolver, caminho).asImageBitmap()
+                bitmapMudanca(novoBitmap)
+            }
+            catch (erro: Exception){
+                Toast.makeText(contexto, erro.message, Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+    val obterAtividade: () -> Unit = {seletorDeImagemLancador.launch(
+        PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+    )}
+    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center){
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Surface(Modifier
+                .size(100.dp)
+                .clip(CircleShape)
+                .clickable{ obterAtividade()},
+                shape = CircleShape,
+                color = Titulo
+            ) {
+                if (bitmap != null) Image(
+                    bitmap = bitmap,
+                    modifier =  Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Crop,
+                    contentDescription = "Foto do Livro")
+                else Image(
+                    imageVector =  Icons.Default.Book,
+                    contentDescription = "Sem imagem",
+                    Modifier.padding(24.dp).fillMaxSize()
+                )
+            }
+            TextButton(onClick = {obterAtividade()}) { Text("Selecione uma imagem") }
+        }
+    }
+}
 @Composable
 fun selecaoRadioButton(
     lista : List<String>, // Parametros - 1 - rotulo 2,3 - Mudança  4 - Especifico do Elemento

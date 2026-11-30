@@ -1,14 +1,19 @@
 package com.example.elementos
 
+import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
+import android.widget.Button
 import android.widget.Toast
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Box
@@ -37,6 +42,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -44,23 +50,39 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import com.example.elementos.ui.theme.ElementosTheme
+import java.util.jar.Manifest
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
 
         setContent {
             ElementosTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     val contexto = LocalContext.current
-                    TelaPrincipal(innerPadding, contexto)
+                    var tenhoPermissaoCamera by remember {
+                        mutableStateOf(ContextCompat.checkSelfPermission(contexto, android.Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
+                        )
+                    }
+                    val permissao = rememberLauncherForActivityResult(
+                        contract = ActivityResultContracts.RequestPermission(),
+                        onResult = { permissaoConfirmada ->
+                            tenhoPermissaoCamera = permissaoConfirmada
+                        }
+                    )
+                    LaunchedEffect(Unit) {
+                        permissao.launch(android.Manifest.permission.CAMERA)
+                    }
+                    if (tenhoPermissaoCamera) TelaPrincipal(innerPadding, contexto)
+                    else Text("Você não concedeu as permissões de camera, app lock")
                 }
             }
         }
@@ -82,6 +104,8 @@ fun TelaPrincipal(
         .verticalScroll(lembrarRolagem)
     ) {
         Titulo("Cadastro de Livro", 32)
+        var imagem by remember { mutableStateOf<ImageBitmap?>(null) }
+        SeletorDeImagens(imagem, {imagem = it})
         Espaco(32) // Trabalhando com elementos do Jet Compose
         Titulo("Cadastro de Livro", 20)
         var titulo by remember { mutableStateOf("") }
@@ -223,7 +247,14 @@ fun TelaPrincipal(
                 }
             }
         )
-
+Button(onClick = {
+val intensao = Intent(contexto, TelaDeConteudo::class.java)
+intensao.putExtra("Titulo", titulo)
+intensao.putExtra("Autor", autor)
+intensao.putExtra("Editora", editora)
+contexto.startActivity(intensao)
+(contexto as? Activity)?.finish()//Finish()
+        }){Text("Enviando para outra tela")}
     }
 }
 //Como recriar a pre-visualização
