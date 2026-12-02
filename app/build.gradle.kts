@@ -1,6 +1,15 @@
+import java.io.FileInputStream
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+}
+
+val propriedadeLocais = Properties().apply {
+    val arquivoLocalDePropriedades = rootProject.file("local.properties")
+    if (arquivoLocalDePropriedades.exists())
+        load(FileInputStream(arquivoLocalDePropriedades))
 }
 
 android {
@@ -19,6 +28,10 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField("String", "URL", "${propriedadeLocais.getProperty("URL")}")
+        buildConfigField("String", "USUARIO", "${propriedadeLocais.getProperty("USUARIO")}")
+        buildConfigField("String", "SENHA", "${propriedadeLocais.getProperty("SENHA")}")
     }
 
     buildTypes {
@@ -35,6 +48,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
     buildToolsVersion = rootProject.extra["buildToolsVersion"] as String
 }
@@ -52,6 +66,7 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.photopicker.activity)
+    implementation("com.microsoft.sqlserver:mssql-jdbc:13.6.2.jre11")//libs.mssql.jdbc
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
