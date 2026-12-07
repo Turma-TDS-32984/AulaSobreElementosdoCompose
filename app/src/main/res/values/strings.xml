@@ -1,4 +1,6 @@
 <resources>
     <string name="app_name">Elementos</string>
     <string name="title_activity_tela_de_conteudo">TelaDeConteudo</string>
+    <string name="title_activity_visualizar_livro">VisualizarLivro</string>
+    <string name="title_activity_editar_livro">EditarLivro</string>
 </resources>

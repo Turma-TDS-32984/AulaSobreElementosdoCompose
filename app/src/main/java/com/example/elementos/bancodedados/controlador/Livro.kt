@@ -48,3 +48,93 @@ suspend fun ListaLivros(): List<Livro> = withContext(Dispatchers.IO){
     }
     return@withContext listaLivro // Retornamos com os elementos
 }
+suspend fun obterLivro(uid : String): Livro? = withContext(Dispatchers.IO){
+    var livro: Livro? = null
+    try{
+        val conexao = conectar()
+        conexao?.use{comunicacao ->
+            val consulta = """
+                SELECT uid, titulo, genero,autor, editora, ISBN, quantidade,
+               CONVERT(VARCHAR, dataPublicacao, 120) AS dataPublicacao,
+               CONVERT(VARCHAR, dataCadastro, 120) AS dataCadastro,
+               imagem
+               FROM Livros
+               WHERE uid = ?
+            """
+            comunicacao.prepareStatement(consulta).use { declaracao ->
+                declaracao.setString(1, uid)
+                declaracao.executeQuery().use { resultado ->
+                    if(resultado.next())
+                        livro = Livro(
+                            resultado.getString("uid"),
+                            resultado.getString("titulo"),
+                            resultado.getString("genero"),
+                            resultado.getString("autor"),
+                            resultado.getString("editora"),
+                            resultado.getInt("isbn"),
+                            resultado.getInt("quantidade"),
+                            resultado.getString("dataPublicacao") ?: null,
+                            resultado.getString("dataCadastro") ?: null,
+                            resultado.getString("imagem") ?: null,
+                        )
+                }
+            }
+        }
+    }
+    catch (e: Exception){
+        Log.e("Erro de consulta", e.message, e)
+    }
+    return@withContext livro
+}
+
+suspend fun excluirLivro(uid : String): String? = withContext(Dispatchers.IO){
+    var mensagemFinal = ""
+    try{
+        val conexao = conectar()
+        conexao?.use { comunicacao ->
+            val consulta = """
+                DELETE FROM Livros
+                WHERE uid = ?
+            """
+            comunicacao.prepareStatement(consulta).use { commit ->
+                commit.setString(1, uid)
+                commit.executeUpdate()
+                mensagemFinal = "Ok"
+            }
+        }
+    }
+    catch (e: Exception){
+        Log.e("Erro de consulta", e.message, e)
+        mensagemFinal = e.message.toString()
+    }
+    return@withContext mensagemFinal
+}
+suspend fun atualizarLivro(livro : Livro) = withContext(Dispatchers.IO){
+    try{
+        val conexao = conectar()
+        conexao?.use { comunicacao ->
+            val consulta = """
+                UPDATE Livros
+                SET titulo = ?, genero = ?, autor = ?, editora = ?, ISBN = ?,
+                quantidade = ?, dataPublicacao = ?, dataCadastro = ?, imagem = ?
+                WHERE uid = ?
+            """
+            comunicacao.prepareStatement(consulta).use { commit ->
+                commit.setString(1, livro.titulo)
+                commit.setString(2, livro.genero)
+                commit.setString(3, livro.autor)
+                commit.setString(4, livro.editora)
+                commit.setInt(5, livro.isbn)
+                commit.setInt(6, livro.quantidade)
+                commit.setString(7, livro.dataPublicacao)
+                commit.setString(8, livro.dataCadastro)
+                commit.setString(9, livro.imagem)
+                commit.setString(10, livro.uid)
+                commit.executeUpdate()
+            }
+        }
+    }
+    catch (e: Exception){
+        Log.e("Erro de consulta", e.message, e)
+    }
+}

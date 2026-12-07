@@ -1,6 +1,7 @@
 package com.example.elementos
 
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -54,6 +55,7 @@ import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import androidx.compose.ui.unit.dp
 import com.example.elementos.bancodedados.controlador.ListaLivros
 import com.example.elementos.bancodedados.modelos.Livro
+import com.example.elementos.bancodedados.visualizador.VisualizarLivro
 import com.example.elementos.ui.theme.ElementosTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -129,7 +131,12 @@ fun ElementosApp(listaLivros: List<Livro>, carregando: Boolean, contexto: Contex
                                 modifier = Modifier.fillMaxWidth(),
                                 shape = RoundedCornerShape(8.dp),
                                 colors = CardDefaults.cardColors(containerColor = Color.White),
-                                onClick = { /*Futuro*/ }
+                                onClick = {
+                                    val intensao = Intent(contexto, VisualizarLivro::class.java)
+                                    contexto.startActivity(
+                                        intensao.putExtra("uid", item.uid)
+                                    )
+                                }
                             ) {
                                 Row() {
                                     Image(
