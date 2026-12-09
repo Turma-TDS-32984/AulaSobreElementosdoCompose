@@ -46,6 +46,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -57,7 +58,10 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import com.example.elementos.bancodedados.controlador.adicionarLivro
+import com.example.elementos.bancodedados.modelos.Livro
 import com.example.elementos.ui.theme.ElementosTheme
+import kotlinx.coroutines.launch
 import java.util.jar.Manifest
 
 class MainActivity : ComponentActivity() {
@@ -95,6 +99,7 @@ fun TelaPrincipal(
     contexto : Context
 ){
     val lembrarRolagem = rememberScrollState()
+    val escopo = rememberCoroutineScope()
     Column(modifier = Modifier
         .padding(
             valorDeEspacamentoInicial
@@ -248,12 +253,23 @@ fun TelaPrincipal(
             }
         )
 Button(onClick = {
-val intensao = Intent(contexto, TelaDeConteudo::class.java)
-intensao.putExtra("Titulo", titulo)
-intensao.putExtra("Autor", autor)
-intensao.putExtra("Editora", editora)
-contexto.startActivity(intensao)
-(contexto as? Activity)?.finish()//Finish()
+    val livro = Livro(
+        uid = "",
+        titulo = titulo,
+        genero = "genero",
+        autor = autor,
+        editora = editora,
+        isbn = isbn.toInt(),
+        quantidade = quantidade.toInt(),
+        dataPublicacao = lancamento,
+        dataCadastro = "dataCadastro",
+        imagem = imagem.toString(),
+
+    )
+    escopo.launch {
+        adicionarLivro(livro)
+    }
+    (contexto as? Activity)?.finish()//Finish()
         }){Text("Enviando para outra tela")}
     }
 }

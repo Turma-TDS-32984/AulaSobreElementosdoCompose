@@ -109,14 +109,14 @@ suspend fun excluirLivro(uid : String): String? = withContext(Dispatchers.IO){
     }
     return@withContext mensagemFinal
 }
-suspend fun atualizarLivro(livro : Livro) = withContext(Dispatchers.IO){
+suspend fun atualizarLivro(livro : Livro)= withContext(Dispatchers.IO){
     try{
         val conexao = conectar()
         conexao?.use { comunicacao ->
             val consulta = """
                 UPDATE Livros
                 SET titulo = ?, genero = ?, autor = ?, editora = ?, ISBN = ?,
-                quantidade = ?, dataPublicacao = ?, dataCadastro = ?, imagem = ?
+                quantidade = ?, dataPublicacao = CONVERT(DATETIME, ?), dataCadastro = CONVERT(DATETIME, ?), imagem = ?
                 WHERE uid = ?
             """
             comunicacao.prepareStatement(consulta).use { commit ->
@@ -130,6 +130,35 @@ suspend fun atualizarLivro(livro : Livro) = withContext(Dispatchers.IO){
                 commit.setString(8, livro.dataCadastro)
                 commit.setString(9, livro.imagem)
                 commit.setString(10, livro.uid)
+                commit.executeUpdate()
+            }
+        }
+    }
+    catch (e: Exception){
+        Log.e("Erro de consulta", e.message, e)
+    }
+}
+suspend fun adicionarLivro(livro : Livro) = withContext(Dispatchers.IO){
+    try{
+        val conexao = conectar()
+        conexao?.use { comunicacao ->
+            val consulta = """
+                INSERT INTO 
+                Livros(titulo,genero, autor,editora, isbn, quantidade,
+                dataPublicacao,dataCadastro, imagem)
+                values(?, ?, ?, ?, ?, ?, 
+                CONVERT(datetime, ?),CONVERT(datetime, ?), ?)
+            """
+            comunicacao.prepareStatement(consulta).use { commit ->
+                commit.setString(1, livro.titulo)
+                commit.setString(2, livro.genero)
+                commit.setString(3, livro.autor)
+                commit.setString(4, livro.editora)
+                commit.setInt(5, livro.isbn)
+                commit.setInt(6, livro.quantidade)
+                commit.setString(7, livro.dataPublicacao)
+                commit.setString(8, livro.dataCadastro)
+                commit.setString(9, livro.imagem)
                 commit.executeUpdate()
             }
         }

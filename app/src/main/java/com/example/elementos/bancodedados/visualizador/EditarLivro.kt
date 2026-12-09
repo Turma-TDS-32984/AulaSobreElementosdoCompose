@@ -2,6 +2,7 @@ package com.example.elementos.bancodedados.visualizador
 
 import android.app.Activity
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Book
+import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -48,6 +50,7 @@ class EditarLivro : ComponentActivity() {
                     {
                         var titulo by remember {mutableStateOf("")}
                         var livro by remember { mutableStateOf<Livro?>(null) }
+
                         LaunchedEffect(uid) {
                             val resultado = obterLivro(uid)
                             withContext(Dispatchers.Main){

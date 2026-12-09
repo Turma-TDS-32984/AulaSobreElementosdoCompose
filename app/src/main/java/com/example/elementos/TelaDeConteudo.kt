@@ -17,9 +17,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Book
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.Person
@@ -27,6 +29,7 @@ import androidx.compose.material.icons.filled.TempleHindu
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -107,7 +110,26 @@ fun ElementosApp(listaLivros: List<Livro>, carregando: Boolean, contexto: Contex
                 )
             }
         }
-    }) {it ->
+    },
+        floatingActionButton =
+            {
+                if (quemEstaSelecionado == 0)
+                FloatingActionButton(
+                    onClick = {
+                        val intensao = Intent(contexto, MainActivity::class.java)
+                        contexto.startActivity(intensao)
+                    },
+                    shape = CircleShape,
+                    containerColor = Color.Red,
+                    contentColor = Color.White
+                ) {
+                    Icon(imageVector = Icons.Default.Add,
+                        contentDescription = null,
+                        modifier = Modifier.size(32.dp)
+                    )
+                }
+            }
+    ) {it ->
         Box(modifier = Modifier.padding(it).fillMaxSize()) {
             when(quemEstaSelecionado){
                 0 -> Column(
