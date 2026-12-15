@@ -7,11 +7,14 @@ espressoCore = "3.7.0"
 lifecycleRuntimeKtx = "2.11.1"
 activityCompose = "1.13.0"
 kotlin = "2.2.10"
-composeBom = "2026.11.01"
+composeBom = "2026.12.00"
 materialIconsCore = "1.7.8"
 materialIconsExtended = "1.7.8"
-photopickerActivity = "1.0.0-alpha03"
+photopickerActivity = "1.0.0-beta01"
 mssqlJdbc = "12.10.0.jre11"
+room3Compiler = "3.0.3"
+room3Common = "3.0.3"
+room3Runtime = "3.0.3"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -33,6 +36,9 @@ androidx-compose-material-icons-extended = { group = "androidx.compose.material"
 androidx-photopicker-activity = { group = "androidx.photopicker", name = "photopicker-activity", version.ref = "photopickerActivity" }
 androidx-compose-material3-adaptive-navigation-suite = { group = "androidx.compose.material3", name = "material3-adaptive-navigation-suite" }
 mssql-jdbc = { group = "com.microsoft.sqlserver", name = "mssql-jdbc", version.ref = "mssqlJdbc" }
+androidx-room3-compiler = { group = "androidx.room3", name = "room3-compiler", version.ref = "room3Compiler" }
+androidx-room3-common = { group = "androidx.room3", name = "room3-common", version.ref = "room3Common" }
+androidx-room3-runtime = { group = "androidx.room3", name = "room3-runtime", version.ref = "room3Runtime" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

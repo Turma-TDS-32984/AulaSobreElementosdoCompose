@@ -4,6 +4,7 @@ import java.util.Properties
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    id("com.google.devtools.ksp")
 }
 
 val propriedadeLocais = Properties().apply {
@@ -66,7 +67,11 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.photopicker.activity)
-    implementation("com.microsoft.sqlserver:mssql-jdbc:13.6.2.jre11")//libs.mssql.jdbc
+    implementation("com.microsoft.sqlserver:mssql-jdbc:13.6.2.jre11")
+    implementation(libs.androidx.room3.common)
+    ksp(libs.androidx.room3.compiler)
+    implementation(libs.androidx.room3.runtime)
+    //libs.mssql.jdbc
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)

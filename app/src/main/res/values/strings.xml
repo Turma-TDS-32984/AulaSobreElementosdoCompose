@@ -3,4 +3,6 @@
     <string name="title_activity_tela_de_conteudo">TelaDeConteudo</string>
     <string name="title_activity_visualizar_livro">VisualizarLivro</string>
     <string name="title_activity_editar_livro">EditarLivro</string>
+    <string name="title_activity_entrar">Entrar</string>
+    <string name="title_activity_tela_morta">TelaMorta</string>
 </resources>

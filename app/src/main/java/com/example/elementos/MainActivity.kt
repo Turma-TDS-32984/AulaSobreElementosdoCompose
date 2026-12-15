@@ -256,14 +256,14 @@ Button(onClick = {
     val livro = Livro(
         uid = "",
         titulo = titulo,
-        genero = "genero",
+        genero = "Terror",
         autor = autor,
         editora = editora,
         isbn = isbn.toInt(),
         quantidade = quantidade.toInt(),
         dataPublicacao = lancamento,
-        dataCadastro = "dataCadastro",
-        imagem = imagem.toString(),
+        dataCadastro = "2026-12-09",
+        imagem = "",
 
     )
     escopo.launch {

@@ -19,6 +19,18 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Elementos">
         <activity
+            android:name=".Entrar"
+            android:exported="true"
+            android:label="@string/title_activity_entrar"
+            android:theme="@style/Theme.Elementos"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
             android:name=".MainActivity"
             android:exported="false"
             android:label="@string/app_name"
@@ -29,13 +41,7 @@
             android:exported="true"
             android:label="@string/title_activity_tela_de_conteudo"
             android:theme="@style/Theme.Elementos"
-            android:windowSoftInputMode="adjustResize">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
+            android:windowSoftInputMode="adjustResize"></activity>
         <activity
             android:name=".bancodedados.visualizador.VisualizarLivro"
             android:exported="false"
@@ -46,6 +52,12 @@
             android:name=".bancodedados.visualizador.EditarLivro"
             android:exported="false"
             android:label="@string/title_activity_editar_livro"
+            android:theme="@style/Theme.Elementos"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".TelaMorta"
+            android:exported="false"
+            android:label="@string/title_activity_tela_morta"
             android:theme="@style/Theme.Elementos"
             android:windowSoftInputMode="adjustResize" />
     </application>
